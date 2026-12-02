@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chai Kona is a small chai corner in Tripolia Bazaar, Jaipur. Kulhad chai, pyaaz kachori, office orders on WhatsApp.">
+<meta name="theme-color" content="#f9b61e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23f9b61e'/><circle cx='16' cy='16' r='10' fill='%23b95f3b'/><circle cx='16' cy='16' r='7' fill='%23cc935c'/></svg>">
+<title>Chai Kona, Jaipur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick, warm, a little cheeky; the way a chai-wala calls out the day's menu
+   IDEA: the hand-painted rate board of an old-city chai stall: signboard lettering, prices on dotted leaders
+   PICTURE: the counter seen from above: blue-pottery plate of pyaaz kachori, two kulhads, a cutting-chai glass, loose spices
+   COLOUR and TYPE: marigold #f9b61e field, kattha maroon #4b140f, pottery cobalt #1d4fb0; Shrikhand signboard script + Mukta
+   LAYOUT: yellow first screen (title, then the counter bleeding off the edge), white board, maroon order band, hours and map */
+:root{color-scheme:light;--sun:#f9b61e;--mar:#4b140f;--cob:#1d4fb0;
+--bg:#ffffff;--ink:#3b110d;--mut:#7d5148;--line:#e6d3c3;--tint:#fff3d6;--link:#1d4fb0}
+@supports(color:light-dark(#000,#fff)){:root{color-scheme:light dark;--sun:#f9b61e;--mar:#4b140f;--cob:#1d4fb0;
+--bg:light-dark(#ffffff,#1b0b08);--ink:light-dark(#3b110d,#fbeedc);--mut:light-dark(#7d5148,#d3b5a2);--line:light-dark(#e6d3c3,#4d221a);--tint:light-dark(#fff3d6,#2b120d);--link:light-dark(#1d4fb0,#9dbcff)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(44px,6.5vw,88px) max(5vw,18px)}
+h1,h2,.logo{font-family:Shrikhand,"Times New Roman",serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9.2vw,58px)}
+h2{font-size:clamp(32px,4.6vw,48px)}
+h3{font-size:19px;line-height:1.25;margin:0;font-weight:700}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+.demo{background:#2a0b08;color:#f6dfc8;font-size:14px;padding:7px max(5vw,18px)}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between}
+.demo a{font-weight:600}
+.hero{background:var(--sun);color:var(--mar);overflow:hidden}
+.top{padding:14px max(5vw,18px) 0}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(13px,3.2vw,24px)}
+.logo{font-size:26px;text-decoration:none;margin-right:auto}
+.nav a:not(.logo){font-weight:700;text-decoration:none;padding:10px 2px}
+.nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px}
+.pad{padding:clamp(20px,3.5vw,48px) max(5vw,18px) 0}
+.heroGrid{display:grid;gap:4px}
+.status{display:inline-flex;align-items:center;gap:9px;background:#fff3cf;border-radius:999px;padding:4px 15px 4px 11px;font-weight:700;font-size:15px;margin-bottom:16px}
+.status i{width:10px;height:10px;border-radius:50%;background:#1f9d4d}
+.status.closed i{background:#c62f1f}
+.lede{font-size:19px;line-height:1.45;max-width:27em;margin-top:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:700 17px Mukta,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--mar);color:#ffe9b0}
+.btn.alt{background:transparent;color:var(--mar);box-shadow:inset 0 0 0 2.5px var(--mar)}
+.btn.blue{background:var(--cob);color:#fff}
+.art{margin:10px -72px -92px -18px}
+.art svg{display:block;width:100%;height:auto}
+.steam ellipse{opacity:0;transform-box:fill-box;transform-origin:center;animation:steam 5.5s ease-in-out infinite}
+.steam ellipse:nth-child(2){animation-delay:-2.7s}
+@keyframes steam{0%{opacity:0;transform:translate(0,8px) scale(.8)}35%{opacity:.55}100%{opacity:0;transform:translate(12px,-30px) scale(1.6)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam ellipse{animation:none;opacity:.3}}
+@media(max-width:480px){.btn{padding:0 19px;font-size:16.5px}}
+@media(min-width:820px){h1{font-size:clamp(42px,4.7vw,62px)}.heroGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:20px}.heroGrid>div:first-child{padding-bottom:clamp(40px,5.5vw,72px)}.art{margin:-8px -8vw -120px 0}.logo{font-size:32px}}
+.favs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}
+.fav{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;background:var(--tint);border-radius:24px;padding:10px 18px 10px 10px}
+.fav svg{width:104px;height:104px;display:block}
+.fav p{color:var(--mut);font-size:15.5px;line-height:1.35;margin:2px 0 4px}
+.fav .p{font-weight:700;color:var(--link);font-size:18px}
+.veg{color:var(--mut);margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px}
+.tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px Mukta,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.board{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:64px}
+.board li{break-inside:avoid;display:grid;grid-template-columns:auto minmax(14px,1fr) auto;align-items:baseline;gap:0 10px;padding:12px 0}
+.board b{font-size:19px}
+.board i{border-bottom:2px dotted var(--mut);opacity:.55;transform:translateY(-5px)}
+.board .p{font-weight:700;font-size:19px;white-space:nowrap}
+.board small{grid-column:1/-1;color:var(--mut);font-size:15.5px;line-height:1.4}
+.office{background:var(--mar);color:#ffefcf}
+.office h2{color:var(--sun)}
+.office .sub{max-width:34em;margin-top:10px;font-size:18px}
+.calc{display:grid;gap:26px;margin-top:28px}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:56px}}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend,.lbl{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 2px #a8634f;font-weight:600;white-space:nowrap}
+.pills input:checked+span{background:var(--sun);color:var(--mar);box-shadow:none;font-weight:700}
+.pills input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.step{display:inline-flex;align-items:center;gap:4px;background:#350c08;border-radius:999px;padding:4px}
+.step button{width:46px;height:46px;border-radius:50%;border:0;background:var(--sun);color:var(--mar);font:700 26px/1 Mukta,sans-serif;cursor:pointer}
+.step output{min-width:66px;text-align:center;font-weight:700;font-size:24px}
+select{min-height:48px;border-radius:14px;border:0;padding:0 14px;font:600 16px Mukta,sans-serif;background:#350c08;color:#ffefcf;max-width:100%}
+.bill{background:var(--sun);color:var(--mar);border-radius:28px;padding:24px 24px 26px}
+.bill .tot{font:700 clamp(56px,9vw,78px)/1 Mukta,sans-serif;letter-spacing:-.02em;margin-top:2px}
+.bill ul{list-style:none;padding:0;margin:16px 0 6px;border-top:2px dotted #a8730e}
+.bill li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px dotted #a8730e}
+.bill li span:last-child{white-space:nowrap;font-weight:700}
+.bill .hint{font-size:15.5px;margin-top:8px}.bill .hint:empty{display:none}
+.bill .btn{width:100%;margin-top:12px}
+.visit .wrap{display:grid;gap:40px}
+@media(min-width:860px){.visit .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.hours{width:100%;border-collapse:collapse;margin-top:14px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours .today td{font-weight:700;color:var(--link)}
+.map{display:block;width:100%;height:auto;margin:18px 0 16px}
+.map text{font-family:Mukta,sans-serif;font-weight:600;font-size:13px;fill:#5a1f16}
+.addr{font-size:18px}
+.foot{background:#2a0b08;color:#f1d9c0}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 40px}
+.foot .logo{color:var(--sun);font-size:30px;display:block}
+.foot .note{grid-column:1/-1;font-size:14.5px;color:#cbab93;border-top:1px solid #57251c;padding-top:16px}
+</style>
+</head>
+<body id="top">
+<div class="demo"><div class="wrap"><span>Sample project by Aditi Agarwal</span><a href="../">See all work</a></div></div>
+
+<header class="hero">
+  <div class="top"><nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top">Chai Kona</a>
+    <a href="#menu">Menu</a><a href="#office">Orders</a><a href="#visit">Visit</a>
+  </nav></div>
+  <div class="pad"><div class="wrap heroGrid">
+    <div>
+      <p class="status" id="status"><i></i><span>Open every day from 7 am</span></p>
+      <h1>Kulhad chai and hot kachori near Hawa Mahal</h1>
+      <p class="lede">A small chai corner in Tripolia Bazaar. Masala chai brewed all day, kachori hot from 8, and a bench in the shade.</p>
+      <div class="ctas"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="#office">Order for your office</a></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 640 580" role="img" aria-label="The counter from above: a blue pottery plate with two pyaaz kachori and chutneys, two clay kulhads of chai, a glass of cutting chai and whole spices">
+        <defs>
+          <radialGradient id="sh"><stop offset=".5" stop-color="#8a5200" stop-opacity=".46"/><stop offset="1" stop-color="#8a5200" stop-opacity="0"/></radialGradient>
+          <radialGradient id="clay" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#dd8b5f"/><stop offset=".6" stop-color="#b95f3b"/><stop offset="1" stop-color="#8c3f23"/></radialGradient>
+          <radialGradient id="chai" cx=".44" cy=".4" r=".7"><stop offset="0" stop-color="#e6b782"/><stop offset=".7" stop-color="#cc935c"/><stop offset="1" stop-color="#a96d3b"/></radialGradient>
+          <radialGradient id="glaze" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfeaf5"/></radialGradient>
+          <radialGradient id="fry" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#f8cc78"/><stop offset=".62" stop-color="#e09f38"/><stop offset="1" stop-color="#b9741d"/></radialGradient>
+          <radialGradient id="steel" cx=".34" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d7dce1"/><stop offset="1" stop-color="#98a1ab"/></radialGradient>
+          <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+          <g id="kulhad">
+            <circle cx="12" cy="16" r="94" fill="url(#sh)"/>
+            <circle r="74" fill="url(#clay)"/>
+            <circle r="70.5" fill="none" stroke="#f3b592" stroke-width="2.5" opacity=".6"/>
+            <circle r="62" fill="#6e2f17"/>
+            <circle cy="3" r="58" fill="url(#chai)"/>
+            <circle r="61" fill="none" stroke="#3d1608" stroke-width="4" opacity=".25"/>
+            <g fill="#f6e2c2"><circle cx="-36" cy="-28" r="5.5"/><circle cx="-26" cy="-39" r="3.2"/><circle cx="-44" cy="-16" r="2.6"/><circle cx="-32" cy="-17" r="2"/><circle cx="34" cy="38" r="3"/><circle cx="26" cy="45" r="2"/></g>
+            <path d="M-40 10 A42 42 0 0 1 -6 -40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".2"/>
+          </g>
+          <g id="glass">
+            <circle cx="8" cy="11" r="60" fill="url(#sh)"/>
+            <circle r="46" fill="#fff" opacity=".5"/>
+            <circle r="46" fill="none" stroke="#fff" stroke-width="3"/>
+            <circle r="37" fill="url(#chai)"/><circle r="37" fill="#7b3a12" opacity=".3"/>
+            <circle r="41.5" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>
+            <path d="M-24 -6 A26 26 0 0 1 -2 -27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".45"/>
+          </g>
+          <g id="plate">
+            <circle cx="14" cy="18" r="228" fill="url(#sh)"/>
+            <circle r="190" fill="url(#glaze)"/>
+            <circle r="185.5" fill="none" stroke="#1d4fb0" stroke-width="6"/>
+            <circle r="165" fill="none" stroke="#1d4fb0" stroke-width="17" stroke-linecap="round" stroke-dasharray="0 28.8"/>
+            <circle r="165" fill="none" stroke="#f9b61e" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 28.8"/>
+            <circle r="146" fill="none" stroke="#2fb3c2" stroke-width="3.5"/>
+            <circle r="139" fill="none" stroke="#1d4fb0" stroke-width="1.5"/>
+          </g>
+          <g id="kachori">
+            <circle cx="9" cy="11" r="84" fill="url(#sh)"/>
+            <circle r="58" fill="#bd7a22" stroke="#bd7a22" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 12.15"/>
+            <circle r="60" fill="url(#fry)"/>
+            <g fill="#a35f17" opacity=".55"><ellipse cx="-22" cy="-18" rx="9" ry="6" transform="rotate(-20 -22 -18)"/><ellipse cx="20" cy="-30" rx="7" ry="4"/><ellipse cx="30" cy="14" rx="10" ry="6" transform="rotate(30 30 14)"/><ellipse cx="-12" cy="32" rx="8" ry="5"/><ellipse cx="-38" cy="8" rx="5" ry="3"/><ellipse cx="6" cy="42" rx="5" ry="3"/></g>
+            <g fill="#fde5a8" opacity=".75"><circle cx="-6" cy="-36" r="3"/><circle cx="38" cy="-8" r="2.5"/><circle cx="-30" cy="26" r="2"/><circle cx="-40" cy="-14" r="2"/><circle cx="20" cy="30" r="2.4"/></g>
+            <path d="M-11 -7 q9 -8 19 -2 q7 6 0 15 q-10 6 -19 -2 q-4 -6 0 -11z" fill="#7a3d12" opacity=".85"/>
+            <g fill="#ecc673"><circle cx="-2" cy="0" r="1.7"/><circle cx="5" cy="4" r="1.4"/><circle cx="2" cy="-4" r="1.2"/></g>
+          </g>
+          <g id="katori">
+            <circle cx="6" cy="8" r="52" fill="url(#sh)"/>
+            <circle r="40" fill="url(#steel)"/><circle r="40" fill="none" stroke="#7d8791" stroke-width="1.5"/>
+            <circle r="32.5" fill="currentColor"/>
+            <path d="M-20 -6 A22 22 0 0 1 0 -22" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".35"/>
+          </g>
+          <g id="ap"><path d="M0 -4 C7 -10 7 -22 0 -29 C-7 -22 -7 -10 0 -4Z" fill="#6f3b1b"/><ellipse cy="-16" rx="2.3" ry="5" fill="#c08a4a"/></g>
+          <g id="anise"><circle cx="4" cy="6" r="38" fill="url(#sh)"/><use href="#ap"/><use href="#ap" transform="rotate(45)"/><use href="#ap" transform="rotate(90)"/><use href="#ap" transform="rotate(135)"/><use href="#ap" transform="rotate(180)"/><use href="#ap" transform="rotate(225)"/><use href="#ap" transform="rotate(270)"/><use href="#ap" transform="rotate(315)"/><circle r="4.5" fill="#4b240f"/></g>
+          <g id="pod"><ellipse cx="2" cy="5" rx="19" ry="10" fill="url(#sh)"/><path d="M-14 0 C-8 -8 8 -8 14 0 C8 8 -8 8 -14 0Z" fill="#aab768"/><path d="M-13 0 H13" stroke="#7c8a44" stroke-width="1.2"/><path d="M-9 -3 Q0 -6 9 -3" stroke="#d6de9f" stroke-width="1.1" fill="none"/></g>
+          <g id="cinn"><ellipse cx="4" cy="9" rx="60" ry="15" fill="url(#sh)"/><rect x="-50" y="-7.5" width="100" height="15" rx="7" fill="#8a4b22"/><rect x="-48" y="-7" width="96" height="5.5" rx="2.7" fill="#b56c3c" opacity=".85"/><path d="M-44 1 H44" stroke="#5e2f12" stroke-width="1.6"/></g>
+          <g id="bun"><rect x="-36" y="-32" width="72" height="64" rx="27" fill="#c48538"/><rect x="-31" y="-27" width="62" height="54" rx="22" fill="#f6e3b6"/><path d="M-20 -8 q10 -14 24 -6 q14 4 12 16 q-8 12 -24 8 q-16 -4 -12 -18z" fill="#ffe27a"/><path d="M-12 -4 q8 -6 14 0" stroke="#fff6c8" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <g id="bunplate">
+            <circle cx="10" cy="14" r="102" fill="url(#sh)"/>
+            <circle r="84" fill="url(#steel)"/><circle r="84" fill="none" stroke="#8b949e" stroke-width="1.5"/><circle r="66" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><circle r="68.5" fill="none" stroke="#9aa3ad" stroke-width="1" opacity=".7"/>
+            <use href="#bun" transform="translate(-20 -14) rotate(-18)"/><use href="#bun" transform="translate(24 20) rotate(24)"/>
+          </g>
+        </defs>
+        <use href="#anise" x="78" y="86"/>
+        <use href="#pod" transform="translate(152 58) rotate(25)"/><use href="#pod" transform="translate(130 122) rotate(-32)"/>
+        <g fill="#3a1c0c"><ellipse cx="36" cy="150" rx="4" ry="1.8" transform="rotate(30 36 150)"/><ellipse cx="52" cy="168" rx="3.5" ry="1.6" transform="rotate(-40 52 168)"/><ellipse cx="24" cy="186" rx="4" ry="1.7" transform="rotate(70 24 186)"/><ellipse cx="190" cy="96" rx="3.6" ry="1.6" transform="rotate(-20 190 96)"/><ellipse cx="212" cy="76" rx="4" ry="1.8" transform="rotate(50 212 76)"/><ellipse cx="402" cy="96" rx="4" ry="1.7" transform="rotate(15 402 96)"/></g>
+        <use href="#cinn" transform="translate(308 62) rotate(-11)"/><use href="#cinn" transform="translate(322 84) rotate(-4) scale(.86)"/>
+        <use href="#plate" x="236" y="318"/>
+        <use href="#katori" x="306" y="238" color="#5f902b"/>
+        <use href="#katori" transform="translate(172 408) scale(.8)" color="#6a2c10"/>
+        <use href="#kachori" transform="translate(186 288) rotate(-25)"/>
+        <use href="#kachori" transform="translate(296 352) rotate(40)"/>
+        <use href="#glass" x="472" y="286"/>
+        <use href="#kulhad" x="500" y="140"/>
+        <use href="#kulhad" transform="translate(566 414) rotate(140)"/>
+        <use href="#pod" transform="translate(436 388) rotate(42)"/><use href="#pod" transform="translate(462 410) rotate(-14)"/>
+        <g class="steam" filter="url(#blur)" fill="#fff" transform="translate(500 140)"><ellipse cx="-12" cy="-8" rx="22" ry="13"/><ellipse cx="14" cy="10" rx="18" ry="11"/></g>
+        <g class="steam" filter="url(#blur)" fill="#fff" transform="translate(566 414)"><ellipse cx="-14" cy="-6" rx="20" ry="12"/><ellipse cx="10" cy="12" rx="18" ry="11"/></g>
+      </svg>
+    </div>
+  </div></div>
+</header>
+
+<main>
+<section id="menu" class="band"><div class="wrap">
+  <h2>Today's board</h2>
+  <div class="favs">
+    <div class="fav"><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#kulhad"/></svg><div><h3>Kulhad masala chai</h3><p>Ginger, cardamom and a little clove, in a clay cup.</p><span class="p">₹25</span></div></div>
+    <div class="fav"><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#kachori" transform="scale(1.15)"/></svg><div><h3>Pyaaz kachori</h3><p>Jaipur style, with tamarind and mint chutney.</p><span class="p">₹30</span></div></div>
+    <div class="fav"><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#bunplate"/></svg><div><h3>Bun maska</h3><p>Soft bun, more butter than is sensible.</p><span class="p">₹40</span></div></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Menu sections">
+    <button type="button" aria-pressed="true" data-k="chai">Drinks</button>
+    <button type="button" aria-pressed="false" data-k="snacks">Snacks</button>
+    <button type="button" aria-pressed="false" data-k="sweet">Sweet</button>
+  </div>
+  <ul class="board" id="board"></ul>
+  <p class="veg">Everything on the board is vegetarian.</p>
+</div></section>
+
+<section id="office" class="band office"><div class="wrap">
+  <h2>Chai for the whole office</h2>
+  <p class="sub">Tell us how many people. We bring it hot, in kulhads, within 2 km of Tripolia Bazaar.</p>
+  <form class="calc" id="calc">
+    <div>
+      <span class="lbl" id="pl">People</span>
+      <div class="step" role="group" aria-labelledby="pl" style="margin-bottom:22px"><button type="button" id="less" aria-label="Fewer people">−</button><output id="people" aria-live="polite">12</output><button type="button" id="more" aria-label="More people">+</button></div>
+      <fieldset><legend>Chai</legend><div class="pills">
+        <label><input type="radio" name="chai" value="masala" checked><span>Masala ₹25</span></label>
+        <label><input type="radio" name="chai" value="adrak"><span>Adrak ₹25</span></label>
+        <label><input type="radio" name="chai" value="elaichi"><span>Elaichi ₹30</span></label>
+        <label><input type="radio" name="chai" value="kesar"><span>Kesar ₹60</span></label>
+      </div></fieldset>
+      <fieldset><legend>With each cup</legend><div class="pills">
+        <label><input type="radio" name="snack" value="none"><span>Just chai</span></label>
+        <label><input type="radio" name="snack" value="kachori" checked><span>Kachori ₹30</span></label>
+        <label><input type="radio" name="snack" value="samosa"><span>Samosa ₹30</span></label>
+        <label><input type="radio" name="snack" value="bun"><span>Bun maska ₹40</span></label>
+      </div></fieldset>
+      <label class="lbl" for="when">Deliver</label>
+      <select id="when"><option>As soon as possible</option><option>Today, 11:00 am</option><option>Today, 1:00 pm</option><option>Today, 4:00 pm</option><option>Today, 6:00 pm</option><option>Tomorrow, 11:00 am</option><option>Tomorrow, 4:00 pm</option></select>
+    </div>
+    <div class="bill" aria-live="polite">
+      <span class="lbl" style="margin:0">Your order comes to</span>
+      <div class="tot" id="tot">₹690</div>
+      <ul id="lines"></ul>
+      <p class="hint" id="hint"></p>
+      <a class="btn" id="send" href="https://wa.me/">Send order on WhatsApp</a>
+    </div>
+  </form>
+</div></section>
+
+<section id="visit" class="band visit"><div class="wrap">
+  <div>
+    <h2>Find the corner</h2>
+    <svg class="map" viewBox="0 0 360 236" role="img" aria-label="Map: Chai Kona is on Tripolia Bazaar between Tripolia Gate and Badi Chaupar, a short walk from Hawa Mahal">
+      <rect width="360" height="236" rx="20" fill="#f1c4b3"/>
+      <rect x="26" y="16" width="132" height="86" rx="10" fill="#f8ddd0"/>
+      <text x="92" y="63" text-anchor="middle">City Palace</text>
+      <g stroke="#fffaf3" stroke-linecap="round" fill="none"><path d="M-10 136 H370" stroke-width="16"/><path d="M280 -10 V250" stroke-width="14"/><path d="M110 136 V250" stroke-width="11"/></g>
+      <rect x="266" y="122" width="28" height="28" rx="7" fill="#fffaf3" stroke="#d98b72" stroke-width="2"/>
+      <text x="299" y="104">Badi</text><text x="299" y="119">Chaupar</text>
+      <g transform="translate(238 22)" fill="#d4674d"><rect y="22" width="34" height="12" rx="1"/><rect x="5" y="12" width="24" height="10"/><rect x="10" y="4" width="14" height="8"/><path d="M17 -4 l5 8 h-10z"/></g>
+      <text x="230" y="46" text-anchor="end">Hawa Mahal</text>
+      <path d="M98 128 v-12 a12 12 0 0 1 24 0 v12 h-7 v-11 a5 5 0 0 0 -10 0 v11z" fill="#d4674d"/>
+      <text x="92" y="123" text-anchor="end">Tripolia Gate</text>
+      <text x="124" y="165">Tripolia Bazaar</text>
+      <text x="264" y="208" text-anchor="end">Johari Bazaar</text>
+      <g transform="translate(200 130)"><path d="M0 0 C-12 -14 -14 -20 -14 -27 a14 14 0 0 1 28 0 c0 7 -2 13 -14 27z" fill="#1d4fb0"/><circle cy="-27" r="5.5" fill="#f9b61e"/></g>
+      <rect x="159" y="57" width="82" height="26" rx="13" fill="#1d4fb0"/>
+      <text x="200" y="75" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:14px">Chai Kona</text>
+    </svg>
+    <p class="addr">Shop 14, Tripolia Bazaar, near Hawa Mahal, Jaipur 302002. Look for the yellow shutter and the bench outside.</p>
+    <div class="ctas"><a class="btn blue" href="https://maps.google.com/?q=Tripolia+Bazaar+Jaipur">Open in Google Maps</a></div>
+  </div>
+  <div>
+    <h2>Hours</h2>
+    <table class="hours" id="hours"><tr><td>Every day</td><td>from 7 am</td></tr></table>
+    <p style="margin-top:20px">Phone and WhatsApp: <b style="white-space:nowrap">+91 98XXX XXXXX</b></p>
+    <p style="color:var(--mut);margin-top:6px">Kachori sells out by noon most days. Call ahead and we'll keep a few aside.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <div><span class="logo">Chai Kona</span><span lang="hi" style="font-weight:600">चाय कोना, जयपुर</span></div>
+  <p>Shop 14, Tripolia Bazaar<br>near Hawa Mahal, Jaipur 302002</p>
+  <p>Monday to Saturday from 7 am<br>Sunday from 8 am</p>
+  <p class="note">Sample website by Aditi Agarwal. The café, address, phone number and prices are illustrative.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), rs=n=>'₹'+n.toLocaleString('en-IN');
+const MENU={
+ chai:[["Kulhad masala chai","Ginger, cardamom, a little clove. The everyday cup.",25],["Adrak chai","Extra ginger, for monsoon and colds.",25],["Elaichi chai","Cardamom only, softer and sweeter.",30],["Kesar chai","Saffron and pista, made on order.",60],["Cutting chai","Half a glass, strong. For the third cup of the day.",15],["Lemon tea","No milk. Honey and fresh lime.",30],["Kulhad lassi","Thick, sweet, with malai on top.",60],["Cold coffee","Blended, with a scoop of vanilla.",80]],
+ snacks:[["Pyaaz kachori","Jaipur style, with tamarind and mint chutney.",30],["Mirchi bada","Stuffed green chilli in besan, served hot.",30],["Samosa","Potato and peas. Two pieces.",30],["Bun maska","Soft bun, more butter than is sensible.",40],["Poha","Onion, peanuts and sev. Until noon.",50],["Vada pav","With dry garlic chutney.",35]],
+ sweet:[["Ghewar slice","Malai ghewar, in season.",70],["Gulab jamun","Two pieces, warm.",40],["Rabri","Thick, with cardamom, in a kulhad.",60],["Mawa kachori","Jodhpur style, dipped in syrup.",50]]
+};
+const board=$('#board');
+const show=k=>{board.innerHTML=MENU[k].map(([n,d,p])=>`<li><b>${n}</b><i></i><span class="p">${rs(p)}</span><small>${d}</small></li>`).join('')};
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.k)}));
+show('chai');
+
+const DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], H=[[8,21],[7,22],[7,22],[7,22],[7,22],[7,23],[7,23]];
+const f=h=>(h%12||12)+(h<12?' am':' pm');
+const ist=new Date(Date.now()+(new Date().getTimezoneOffset()+330)*60000), d=ist.getDay(), t=ist.getHours()+ist.getMinutes()/60;
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${DAY[i]}${i===d?' (today)':''}</td><td>${f(H[i][0])} to ${f(H[i][1])}</td></tr>`).join('');
+const open=t>=H[d][0]&&t<H[d][1], st=$('#status');
+st.classList.toggle('closed',!open);
+st.querySelector('span').textContent=open?`Open now, until ${f(H[d][1])}`:t<H[d][0]?`Closed now, opens at ${f(H[d][0])}`:`Closed now, opens at ${f(H[(d+1)%7][0])} tomorrow`;
+
+const CH={masala:["Masala chai",25],adrak:["Adrak chai",25],elaichi:["Elaichi chai",30],kesar:["Kesar chai",60]};
+const SN={none:["",0],kachori:["Pyaaz kachori",30],samosa:["Samosa (2 pieces)",30],bun:["Bun maska",40]};
+let n=12;
+const calc=()=>{
+  const c=CH[$('[name=chai]:checked').value], s=SN[$('[name=snack]:checked').value];
+  const lines=[[`${n} × ${c[0]}`,n*c[1]]]; if(s[1])lines.push([`${n} × ${s[0]}`,n*s[1]]);
+  const sub=lines.reduce((a,l)=>a+l[1],0), del=sub>=300?0:30;
+  $('#people').textContent=n;
+  $('#lines').innerHTML=lines.map(([a,b])=>`<li><span>${a}</span><span>${rs(b)}</span></li>`).join('')+`<li><span>Delivery within 2 km</span><span>${del?rs(del):'Free'}</span></li>`;
+  $('#tot').textContent=rs(sub+del);
+  $('#hint').textContent=del?`Add ${rs(300-sub)} more and delivery is free.`:'';
+  $('#send').href='https://wa.me/?text='+encodeURIComponent(`Hello Chai Kona, an office order for ${n} people:\n${lines.map(l=>l[0]).join('\n')}\nDeliver: ${$('#when').value}\nTotal: ${rs(sub+del)}`);
+};
+$('#less').addEventListener('click',()=>{n=Math.max(4,n-1);calc()});
+$('#more').addEventListener('click',()=>{n=Math.min(80,n+1);calc()});
+$('#calc').addEventListener('change',calc);
+$('#calc').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>

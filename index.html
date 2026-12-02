@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aditi Agarwal, freelance web developer. Websites, online stores, booking systems and automations for small businesses, at a fixed price.">
+<meta name="theme-color" content="#2b1637">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%232b1637'/><path d='M9 23L16 8l7 15M11.6 18h8.8' fill='none' stroke='%23ffb8d5' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<title>Aditi Agarwal, web developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct, friendly, exact about price and dates; a freelancer you can message and get an answer
+   IDEA: a shop window: the work stands in the window on its own colours, the rate card hangs inside
+   PICTURE: three phones showing the live sample sites, then each site in a browser on a band of its own brand colour
+   COLOUR and TYPE: aubergine #2b1637 window, blush #ffb8d5 for the one action, white inside; Epilogue throughout
+   LAYOUT: aubergine first screen (promise, then phones bleeding off the foot), three full-bleed colour bands of work, ruled rate card, steps, aubergine contact band */
+:root{color-scheme:light;--aub:#2b1637;--pink:#ffb8d5;
+--bg:#ffffff;--ink:#1f1228;--mut:#62566c;--line:#e6dfea;--soft:#f7f2f9;--pri:#2b1637;--onpri:#ffffff}
+@supports(color:light-dark(#000,#fff)){:root{color-scheme:light dark;--aub:#2b1637;--pink:#ffb8d5;
+--bg:light-dark(#ffffff,#150a1c);--ink:light-dark(#1f1228,#f3eaf7);--mut:light-dark(#62566c,#b9a9c4);--line:light-dark(#e6dfea,#3a2747);--soft:light-dark(#f7f2f9,#211229);--pri:light-dark(#2b1637,#ffb8d5);--onpri:light-dark(#ffffff,#2b1637)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Epilogue,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+h1,h2,h3{font-family:Epilogue,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,8.7vw,58px)}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:3px solid #ff7fb3;outline-offset:3px}
+.hero{background:var(--aub);color:#fff;overflow:hidden}
+.top{padding:16px max(5vw,18px) 0}
+.nav{display:flex;align-items:center;gap:8px 28px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav .l{font-weight:600;font-size:16px;text-decoration:none;padding:10px 0}
+.nav .l:hover{text-decoration:underline;text-underline-offset:5px}
+.navcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;box-shadow:inset 0 0 0 2px #8f76a0;white-space:nowrap}
+.pad{padding:clamp(26px,4.5vw,64px) max(5vw,18px) 0}
+.heroGrid{display:grid}
+.lede{font-size:18.5px;line-height:1.5;max-width:29em;margin-top:16px;color:#e0d2ea}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:2px 24px 0;border-radius:999px;font:700 16.5px Epilogue,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--pink);color:#2b1637}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #8f76a0}
+.phones{display:flex;justify-content:center;align-items:flex-start;margin:30px -18px -112px}
+.ph{flex:none;margin:0;border-radius:36px;padding:7px;background:#0d0713;box-shadow:0 0 0 1.5px #6a5278,0 34px 60px -20px rgba(0,0,0,.65)}
+.ph img{display:block;width:100%;height:auto;border-radius:29px}
+.phones .ph{width:min(46vw,214px);position:relative;z-index:1}
+.phones .ph.s{width:min(40vw,186px);margin-top:46px;z-index:0}
+.phones .ph.l{transform:rotate(-5deg);margin-right:-36px}
+.phones .ph.r{transform:rotate(5deg);margin-left:-36px}
+@media(max-width:899px){.nav .l{display:none}}
+@media(min-width:900px){h1{font-size:clamp(42px,4.5vw,58px)}.heroGrid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:30px}.copy{padding-bottom:clamp(48px,6vw,90px)}.phones{margin:0 -3vw -130px 0}.phones .ph{width:236px}.phones .ph.s{width:204px;margin-top:60px}}
+.sub{color:var(--mut);max-width:40em;margin-top:12px;font-size:18px}
+.intro{padding-bottom:clamp(28px,4vw,48px)}
+.case{background:var(--c);color:var(--t);padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.caseGrid{display:grid;gap:30px}
+.case h3{font-size:clamp(29px,3.6vw,40px);letter-spacing:-.02em}
+.case p{color:var(--m);max-width:34em}
+.case .what{font-size:18.5px;margin-top:10px;color:var(--t)}
+.feat{list-style:none;margin:16px 0 0;padding:0}
+.feat li{position:relative;padding:7px 0 7px 30px;color:var(--m)}
+.feat li::before{content:"";position:absolute;left:5px;top:10px;width:7px;height:13px;border:solid var(--t);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.case .btn{background:var(--bb);color:var(--bt);margin-top:22px}
+.cshot{position:relative;padding-bottom:44px;margin-right:6px}
+.browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -32px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.14)}
+.bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#f1eef3;color:#5b5363;font-size:13px;font-weight:600}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d3ccd9}
+.bar span{margin-left:8px}
+.browser img{display:block;width:100%;height:auto}
+.cshot .ph{position:absolute;right:-6px;bottom:0;width:29%;min-width:100px;border-radius:22px;padding:4px;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 24px 40px -16px rgba(0,0,0,.6)}
+.cshot .ph img{border-radius:18px}
+@media(min-width:900px){.caseGrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}.case.flip .ctext{order:2}.case.flip .caseGrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.cshot .ph{width:24%}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px}
+.cur{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.cur button{min-height:42px;padding:2px 16px 0;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 15px Epilogue,sans-serif;cursor:pointer;white-space:nowrap}
+.cur button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+.rate{list-style:none;margin:28px 0 0;padding:0;border-top:3px solid var(--ink)}
+.rate li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.rate p{color:var(--mut);max-width:40em;grid-column:1}
+.rate .pr{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap}
+.rate .pr b{display:block;font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.1;letter-spacing:-.02em}
+.rate .pr small{display:block;color:var(--mut);font-size:14.5px}
+.inc{margin-top:44px}
+.incl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 40px}
+.incl li{position:relative;padding:8px 0 8px 32px;color:var(--mut)}
+.incl li::before{content:"";position:absolute;left:6px;top:11px;width:7px;height:13px;border:solid var(--pri);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.how{background:var(--soft)}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 36px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:#b0185c;color:light-dark(#b0185c,#ffb8d5);margin-bottom:10px}
+.steps p{color:var(--mut);margin-top:6px}
+.about{display:grid;gap:22px;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.mono{width:76px;height:76px;border-radius:50%;background:var(--pink);color:#2b1637;display:grid;place-items:center;font-weight:800;font-size:26px;letter-spacing:-.02em;padding-top:3px}
+.about p{color:var(--mut);margin-top:10px;font-size:18px;max-width:36em}
+.contact{background:var(--aub);color:#fff}
+.contact .wrap{display:grid;gap:34px}
+@media(min-width:900px){.contact .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}}
+.contact p{color:#e0d2ea;margin-top:14px;max-width:26em;font-size:18px}
+#links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+form{display:grid;gap:16px}
+label{font-weight:600;display:block;margin-bottom:7px;font-size:15.5px}
+input,textarea,select{width:100%;min-height:52px;border-radius:14px;border:0;padding:12px 15px;font:500 16px Epilogue,sans-serif;background:#fff;color:#1f1228}
+textarea{min-height:128px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.out{background:#1c0d25;border-radius:16px;padding:18px}
+.out pre{margin:0;white-space:pre-wrap;font:500 16px/1.5 Epilogue,sans-serif;color:#f3eaf7}
+.out .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.out .btn{min-height:48px}
+.warn{color:#ffd0e2;font-weight:600}
+.foot{background:#1c0d25;color:#b9a9c4;font-size:14.5px;padding:22px max(5vw,18px)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+</style>
+</head>
+<body id="top">
+<header class="hero">
+  <div class="top"><nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top">Aditi Agarwal</a>
+    <a class="l" href="#work">Work</a><a class="l" href="#services">Services and prices</a><a class="l" href="#process">How it works</a>
+    <a class="navcta" href="#contact">Get a quote</a>
+  </nav></div>
+  <div class="pad"><div class="wrap heroGrid">
+    <div class="copy">
+      <h1>Websites that take orders and bookings for small businesses</h1>
+      <p class="lede">I'm Aditi, a freelance web developer. I build fast, mobile-first sites for shops, clinics, cafés and online sellers, at a price fixed before I start.</p>
+      <div class="ctas"><a class="btn" href="#work">See the work</a><a class="btn line" href="#services">Prices</a></div>
+    </div>
+    <div class="phones" data-bleed>
+      <figure class="ph s l"><img src="shots/clinic-m.webp" width="560" height="1149" alt="Sample dental clinic website on a phone, with its booking card"></figure>
+      <figure class="ph"><img src="shots/cafe-m.webp" width="560" height="1149" alt="Sample café website on a phone, with an illustrated plate of kachori and chai"></figure>
+      <figure class="ph s r"><img src="shots/store-m.webp" width="560" height="1149" alt="Sample block-print store website on a phone, with fabric swatches"></figure>
+    </div>
+  </div></div>
+</header>
+
+<main>
+<section class="band intro" id="work"><div class="wrap">
+  <h2>Sample work</h2>
+  <p class="sub">Three sites I built to show what I can make for a café, a clinic and a shop. The businesses are made up. Everything you can tap on them works.</p>
+</div></section>
+
+<article class="case" style="--c:#f9b61e;--t:#4b140f;--m:#5e2018;--bb:#4b140f;--bt:#ffe9b0"><div class="wrap caseGrid">
+  <div class="ctext">
+    <h3>Chai Kona</h3>
+    <p class="what">A café website with a live menu and office orders on WhatsApp.</p>
+    <ul class="feat">
+      <li>Shows whether the café is open right now</li>
+      <li>Menu board with tabs for drinks, snacks and sweets</li>
+      <li>Office-order calculator that sends the order on WhatsApp</li>
+      <li>Drawn illustration and street map, no stock photos</li>
+    </ul>
+    <a class="btn" href="cafe/">Open the live site</a>
+  </div>
+  <div class="cshot">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Chai Kona</span></div><img src="shots/cafe-d.webp" width="1440" height="900" alt="Chai Kona home page on a desktop screen"></div>
+    <figure class="ph"><img src="shots/cafe-f.webp" width="560" height="1149" alt="Chai Kona menu on a phone"></figure>
+  </div>
+</div></article>
+
+<article class="case flip" style="--c:#c5ecdf;--t:#0b3037;--m:#24494f;--bb:#0b3037;--bt:#ffffff"><div class="wrap caseGrid">
+  <div class="ctext">
+    <h3>Sahaj Dental Care</h3>
+    <p class="what">A clinic website where patients book their own appointment.</p>
+    <ul class="feat">
+      <li>Patients pick a day and a free time slot</li>
+      <li>The request reaches the clinic on WhatsApp, with no app or login</li>
+      <li>Price list for every treatment, and answers to common questions</li>
+    </ul>
+    <a class="btn" href="clinic/">Open the live site</a>
+  </div>
+  <div class="cshot">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Sahaj Dental Care</span></div><img src="shots/clinic-d.webp" width="1440" height="900" alt="Sahaj Dental Care home page on a desktop screen"></div>
+    <figure class="ph"><img src="shots/clinic-f.webp" width="560" height="1149" alt="Sahaj Dental Care booking card on a phone, with a day and time chosen"></figure>
+  </div>
+</div></article>
+
+<article class="case" style="--c:#1f2d6b;--t:#ffffff;--m:#d3d8f5;--bb:#ffffff;--bt:#1f2d6b"><div class="wrap caseGrid">
+  <div class="ctext">
+    <h3>Neel Block Prints</h3>
+    <p class="what">An online store that takes orders without a payment gateway.</p>
+    <ul class="feat">
+      <li>Catalogue with filters and quantity steppers</li>
+      <li>Shopping bag that remembers what you added</li>
+      <li>Checkout as one WhatsApp message, with delivery worked out</li>
+      <li>Every fabric drawn in code, so the page stays light</li>
+    </ul>
+    <a class="btn" href="store/">Open the live site</a>
+  </div>
+  <div class="cshot">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Neel Block Prints</span></div><img src="shots/store-d.webp" width="1440" height="900" alt="Neel Block Prints home page on a desktop screen"></div>
+    <figure class="ph"><img src="shots/store-f.webp" width="560" height="1149" alt="Neel Block Prints catalogue on a phone, with items added to the bag"></figure>
+  </div>
+</div></article>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="shead"><h2>Services and prices</h2>
+    <div class="cur" role="group" aria-label="Show prices in"><button type="button" aria-pressed="true" data-cur="inr">₹ India</button><button type="button" aria-pressed="false" data-cur="usd">$ International</button></div>
+  </div>
+  <p class="sub">These are starting prices. You get a fixed quote in writing before any work begins.</p>
+  <ul class="rate" id="rate"></ul>
+  <h3 class="inc">Included in every project</h3>
+  <ul class="incl">
+    <li>Built for phones first, and fast on mobile data</li>
+    <li>You own the domain, the code and the content</li>
+    <li>Two rounds of changes before launch</li>
+    <li>Fixes for 30 days after launch</li>
+  </ul>
+</div></section>
+
+<section class="band how" id="process"><div class="wrap">
+  <h2>How a project runs</h2>
+  <ol class="steps">
+    <li><h3>Tell me what you need</h3><p>A short call or a few messages about your business and what the site has to do.</p></li>
+    <li><h3>Get a fixed quote</h3><p>Scope, price and delivery date in writing. Half is paid to start.</p></li>
+    <li><h3>See a working draft</h3><p>Within three days you get a link to a working first version, and send me your changes.</p></li>
+    <li><h3>Go live</h3><p>The site goes up on your own domain, and the balance is due.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap about">
+  <div class="mono" aria-hidden="true">AA</div>
+  <div>
+    <h2>You work with me directly</h2>
+    <p>I work alone, so the person you message is the person building your site. I reply within a day, India time, and I say so plainly when something you ask for is not worth its cost.</p>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Tell me about your project</h2>
+    <p>A few lines about your business and what you need is enough. I come back with questions or a quote.</p>
+    <div id="links"></div>
+  </div>
+  <form id="f" novalidate>
+    <div class="two">
+      <div><label for="n">Your name</label><input id="n" autocomplete="name"></div>
+      <div><label for="b">Your business</label><input id="b" placeholder="A home bakery in Pune"></div>
+    </div>
+    <div><label for="t">What you need</label><select id="t"><option>A business website</option><option>An online store or catalogue</option><option>A booking or ordering system</option><option>A web app or dashboard</option><option>An automation or chatbot</option><option>Not sure yet</option></select></div>
+    <div><label for="m">Details</label><textarea id="m" placeholder="What should it do? Any deadline or budget?"></textarea></div>
+    <p class="warn" id="warn" role="alert" hidden>Add your name and a line about what you need.</p>
+    <div><button class="btn" type="submit">Prepare my message</button></div>
+    <div class="out" id="out" hidden><pre id="msg"></pre><div class="row" id="row"></div></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Aditi Agarwal, freelance web developer</span><span>The sample projects show made-up businesses.</span></div></footer>
+
+<script>
+{
+/* Contact details: fill these in and the buttons appear. whatsapp is digits only with country code, e.g. 91 followed by the ten digits. */
+const CONTACT={email:"",whatsapp:"",fiverr:"",upwork:""};
+
+const $=s=>document.querySelector(s);
+const RATE=[
+ ["Business website","Up to five pages, with WhatsApp and call buttons, a map, and the basics search engines look for.","5 to 7 days",12000,150,"from"],
+ ["Online store or booking system","A catalogue or appointment slots, with orders and bookings sent to your WhatsApp or email.","10 to 14 days",25000,300,"from"],
+ ["Web app or dashboard","Order trackers, client portals and internal tools, with logins and a database.","2 to 4 weeks",40000,500,"from"],
+ ["Automation or chatbot","Forms, sheets and email that pass work to each other, or a chatbot that answers from your own FAQs.","3 to 7 days",8000,100,"from"],
+ ["Care plan","Hosting and domain renewals handled, small changes each month, and fixes within one working day.","Cancel any time",2000,25,"a month"]
+];
+let cur='inr';
+const money=r=>cur==='inr'?'₹'+r[3].toLocaleString('en-IN'):'$'+r[4].toLocaleString('en-US');
+const drawRate=()=>{$('#rate').innerHTML=RATE.map(r=>`<li><h3>${r[0]}</h3><span class="pr">${r[5]==='from'?'<small>from</small>':''}<b>${money(r)}</b><small>${r[5]==='from'?r[2]:r[5]}</small></span><p>${r[1]}</p></li>`).join('')};
+document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.cur;document.querySelectorAll('.cur button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRate()}));
+drawRate();
+
+const link=(t,u,cls)=>{const a=document.createElement('a');a.className='btn '+(cls||'line');a.href=u;a.textContent=t;return a};
+const L=$('#links');
+if(CONTACT.whatsapp)L.append(link('WhatsApp','https://wa.me/'+CONTACT.whatsapp));
+if(CONTACT.email)L.append(link(CONTACT.email,'mailto:'+CONTACT.email));
+if(CONTACT.fiverr)L.append(link('Fiverr',CONTACT.fiverr));
+if(CONTACT.upwork)L.append(link('Upwork',CONTACT.upwork));
+
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim(), warn=$('#warn'), out=$('#out'), row=$('#row');
+  if(!v('n')||!v('m')){warn.hidden=false;out.hidden=true;(v('n')?$('#m'):$('#n')).focus();return}
+  warn.hidden=true;
+  const text=`Hi Aditi, I'm ${v('n')}${v('b')?' from '+v('b'):''}. I need ${v('t').charAt(0).toLowerCase()+v('t').slice(1)}.\n\n${v('m')}`;
+  $('#msg').textContent=text;row.textContent='';
+  const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='Copy message';
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents($('#msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected. Now copy it'}});
+  row.append(copy);
+  if(CONTACT.whatsapp)row.append(link('Send on WhatsApp','https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent(text)));
+  if(CONTACT.email)row.append(link('Send by email','mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(text)));
+  out.hidden=false;
+});
+}
+</script>
+</body>
+</html>
